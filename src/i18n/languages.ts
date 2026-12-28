@@ -4,6 +4,7 @@
  */
 export const LANGUAGES = [
   { code: 'en', name: 'English' },
+  { code: 'ar', name: 'العربية' },
   { code: 'zh-CN', name: '简体中文' },
   { code: 'zh-TW', name: '繁體中文' },
   { code: 'ru', name: 'Русский' },

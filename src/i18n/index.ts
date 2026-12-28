@@ -19,10 +19,15 @@ const resources = Object.fromEntries(
   ]),
 )
 
-function applyLanguage(language: LanguageCode) {
+function setDocumentLanguage(language: string) {
   if (typeof document !== 'undefined') {
     document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
   }
+}
+
+function applyLanguage(language: LanguageCode) {
+  setDocumentLanguage(language)
   return i18n.changeLanguage(language)
 }
 
@@ -35,9 +40,7 @@ i18n.use(initReactI18next).init({
   // React escapes the text itself
   interpolation: { escapeValue: false },
 })
-if (typeof document !== 'undefined') {
-  document.documentElement.lang = i18n.language
-}
+setDocumentLanguage(i18n.language)
 
 // Changed in Settings, in this window or another (the setting is shared, see `settingsStore`)
 subscribeKey(settingsStore, 'language', (language) => {
